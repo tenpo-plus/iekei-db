@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>家系ラーメンうんちく｜家系ラーメンデータベース</title>
+<meta name="description" content="家系ラーメンの由来・直系・酒井製麺・好み指定など、知っておくと一杯がもっと楽しくなる家系のうんちく集。">
+<meta property="og:title" content="家系ラーメンうんちく｜家系ラーメンデータベース">
+<meta property="og:description" content="家系ラーメンの由来・直系・酒井製麺・好み指定など、知っておくと一杯がもっと楽しくなる家系のうんちく集。">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/iekei-db/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light;--bg:#f4ead8;--surface:#fff;--ink:#221a17;--muted:#6b5d55;--line:#e2d0b2;--accent:#c22f1d;--accent-ink:#fff;--chip:#fbeae6;--radius:16px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:15px}
+h1,h2{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 56px}
+header.hero{padding:34px 0 8px;text-align:center}
+header.hero h1{font-size:30px;margin:0 0 6px;color:var(--accent)}
+header.hero p{color:var(--muted);margin:0}
+details.menu{position:sticky;top:8px;z-index:50;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:8px 14px}
+details.menu summary{cursor:pointer;font-weight:700;list-style:none}
+details.menu nav{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 0 4px}
+details.menu a{color:var(--accent);text-decoration:none;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.controls input,.controls select{flex:1 1 160px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:var(--surface)}
+#count{color:var(--muted);font-size:14px;margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card h3{margin:0 0 4px;font-size:17px}
+.card .area{display:inline-block;background:var(--chip);border-radius:999px;padding:1px 10px;font-size:12px;margin-bottom:8px}
+.card p{margin:0 0 12px;color:var(--muted);font-size:14px}
+
+.map{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:0 auto 28px;max-width:680px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,var(--surface),#fff)}
+.map button{aspect-ratio:1;min-width:0;overflow:hidden;white-space:nowrap;padding:0;border:1px solid var(--line);border-radius:7px;font:inherit;font-size:clamp(.48rem,1.8vw,.68rem);line-height:1.1;font-weight:700;background:#eee1cb;color:#a08c6d;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.18s ease}
+.map button.has{background:#fbe3de;color:#c22f1d;border-color:#c22f1d;cursor:pointer}
+.map button.has:hover{background:var(--accent);color:var(--accent-ink);transform:translateY(-2px)}
+.map button small{font-size:.58rem;font-weight:400;opacity:.85}
+.map button.on{outline:2px solid var(--accent);outline-offset:2px;background:var(--accent);color:var(--accent-ink)}
+.mapcap{color:var(--muted);font-size:13px;text-align:center;margin:-14px 0 20px}
+.card .ratings{color:#8a6d1d;font-weight:700;font-size:13px;margin:0 0 10px}
+.rank{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.rank td,.rank th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+.rank tr:last-child td{border-bottom:none}
+.rank .no{font-weight:700;color:var(--accent);white-space:nowrap;width:3em}
+.rank .sc{font-weight:700;white-space:nowrap}
+.rank .nm{font-weight:700}
+.rank .ar{color:var(--muted);font-size:12px;white-space:nowrap}
+.rank tr.top1 td{background:#fdf3e3}
+details.chain{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:12px 16px;margin:0 0 14px}
+details.chain summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:16px}
+details.chain .cards{margin-top:12px}
+.chainwrap{grid-column:1/-1}
+.maplink{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;border-radius:999px;padding:6px 16px;font-size:13px;font-weight:700}
+.prefs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.prefs a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink);text-decoration:none;font-size:14px}
+section h2{font-size:20px;margin:28px 0 8px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted);text-align:center}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<details class="menu" id="menu"><summary>メニュー</summary><nav><a href="/iekei-db/">トップ</a><a href="/iekei-db/#prefs">都道府県から探す</a><a href="/iekei-db/#map">日本地図</a><a href="/iekei-db/unchiku.html">うんちく</a><a href="/iekei-db/about.html">このサイトについて</a><a href="/iekei-db/privacy.html">プライバシーポリシー</a><a href="/iekei-db/contact.html">お問い合わせ</a></nav></details><script>document.querySelectorAll("#menu nav a").forEach(function(a){a.addEventListener("click",function(){document.getElementById("menu").removeAttribute("open")})});</script><h1>家系ラーメン うんちく</h1><p>知っておくと、次の一杯がもっと楽しくなる家系ラーメンの基礎知識です。</p><section><h2>「家系」という名前の由来</h2><p>もともと「家系」はジャンル名ではなく、店名の習慣でした。総本山・吉村家の系譜を継ぐ店が「〜家」と名乗るようになり、それを見たファンやメディアが後から「家系ラーメン」と呼ぶようになったとされます。</p></section>
+<section><h2>総本山・吉村家</h2><p>家系の源流は、1974年に横浜で創業した吉村家です。創業者の吉村実さんは元トラック運転手で、九州の豚骨スープと醤油ラーメンを掛け合わせ、豚骨醤油の家系スープを生み出しました。吉村家は2019年に現在の横浜駅西口（岡野）へ移転しています。</p></section>
+<section><h2>「直系」は誰でも名乗れない</h2><p>吉村家で修業し、のれん分けを許された店だけが「直系」を名乗れます。杉田家・厚木家・環2家・上越家・高松家などが知られ、系譜の正統性を重んじる文化が家系の大きな特徴です。</p></section>
+<section><h2>麺は酒井製麺が目印</h2><p>直系店の麺は、横浜の酒井製麺を使うのが慣例です。短めの中太麺で、店名の入った麺箱が店頭に積まれているのが目印。「系譜の深さは麺で分かる」と言われるほど、麺は重要な手がかりです。</p></section>
+<section><h2>注文の呪文「カタメ・コイメ・オオメ」</h2><p>家系では注文時に好みを指定できます。麺の硬さ（カタメ／ヤワメ）、味の濃さ（コイメ／ウスメ）、油の量（オオメ／スクナメ）の3つが基本で、初めての人は「全部ふつう」が無難です。</p></section>
+<section><h2>香りの決め手、鶏油（チーユ）</h2><p>スープの表面に浮く油は鶏油です。豚骨の重さに鶏の香りを重ねるのが家系らしさで、油の量を多めにすると香りとコクが一気に立ちます。</p></section>
+<section><h2>王道トッピングとライス文化</h2><p>基本の顔ぶれは、ほうれん草・海苔3枚・チャーシュー。海苔をスープに浸してライスを巻いて食べるのが通の作法とされます。家系は「ライスのおかず」として発展した面が強く、ライス無料やおかわり自由の店が多いのもその名残です。豆板醤・ニンニク・生姜での味変も定番です。</p></section>
+<section><h2>朝ラーの文化</h2><p>杉田家は朝5時開店で知られます。長距離トラックの行き交う港町・横浜で育った家系には、朝からラーメンを食べる文化が根付いています。</p></section>
+<section><h2>屋号に残る土地の記憶</h2><p>「環2家」の名前は、国道環状2号線沿いにあったことが由来です。「杉田家」は地名の杉田から。土地や道路がそのまま屋号になるのも、地域に根ざして広がった家系らしいところです。</p></section>
+<section><h2>チャーシューは燻製か、煮豚か</h2><p>チャーシューは店によって大きく分かれます。王道家や杉田家のように燻製の香りを看板にする店と、じっくり煮込んだ煮豚の店があり、系譜や店主の考え方が表れる部分です。</p></section>
+<footer>IEKEI RAMEN • YOKOHAMA</footer></div>
+</body>
+</html>
