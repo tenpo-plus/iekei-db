@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>家系ラーメンの作り方｜家系ラーメンデータベース</title>
+<meta name="description" content="家系ラーメンの作り方を工程順に解説。スープの炊き方、鶏油、かえし、麺、盛り付けと、家で近づけるコツ。">
+<meta property="og:title" content="家系ラーメンの作り方｜家系ラーメンデータベース">
+<meta property="og:description" content="家系ラーメンの作り方を工程順に解説。スープの炊き方、鶏油、かえし、麺、盛り付けと、家で近づけるコツ。">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="/iekei-db/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:light;--bg:#f4ead8;--surface:#fff;--ink:#221a17;--muted:#6b5d55;--line:#e2d0b2;--accent:#c22f1d;--accent-ink:#fff;--chip:#fbeae6;--radius:16px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:15px}
+h1,h2{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px 56px}
+header.hero{padding:34px 0 8px;text-align:center}
+header.hero h1{font-size:30px;margin:0 0 6px;color:var(--accent)}
+header.hero p{color:var(--muted);margin:0}
+details.menu{position:sticky;top:8px;z-index:50;background:var(--surface);border:1px solid var(--line);border-radius:12px;margin:14px 0;padding:8px 14px}
+details.menu summary{cursor:pointer;font-weight:700;list-style:none}
+details.menu nav{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 0 4px}
+details.menu a{color:var(--accent);text-decoration:none;font-size:14px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.controls input,.controls select{flex:1 1 160px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:var(--surface)}
+#count{color:var(--muted);font-size:14px;margin:4px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.card h3{margin:0 0 4px;font-size:17px}
+.card .area{display:inline-block;background:var(--chip);border-radius:999px;padding:1px 10px;font-size:12px;margin-bottom:8px}
+.card p{margin:0 0 12px;color:var(--muted);font-size:14px}
+
+.map{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;margin:0 auto 28px;max-width:680px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,var(--surface),#fff)}
+.map button{aspect-ratio:1;min-width:0;overflow:hidden;white-space:nowrap;padding:0;border:1px solid var(--line);border-radius:7px;font:inherit;font-size:clamp(.48rem,1.8vw,.68rem);line-height:1.1;font-weight:700;background:#eee1cb;color:#a08c6d;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.18s ease}
+.map button.has{background:#fbe3de;color:#c22f1d;border-color:#c22f1d;cursor:pointer}
+.map button.has:hover{background:var(--accent);color:var(--accent-ink);transform:translateY(-2px)}
+.map button small{font-size:.58rem;font-weight:400;opacity:.85}
+.map button.on{outline:2px solid var(--accent);outline-offset:2px;background:var(--accent);color:var(--accent-ink)}
+.mapcap{color:var(--muted);font-size:13px;text-align:center;margin:-14px 0 20px}
+.card .ratings{color:#8a6d1d;font-weight:700;font-size:13px;margin:0 0 10px}
+.kz{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:14px 16px;margin:0 0 14px}
+.kz h3{margin:0 0 4px;color:var(--accent)}
+.kz p{margin:0 0 8px}
+.kz .gen{font-weight:700;margin:10px 0 4px}
+.kz ul{margin:0;padding-left:20px}
+.kz li{margin:2px 0}
+.kz .root{font-size:20px;font-weight:700;background:var(--accent);color:#fff;border-radius:10px;padding:10px 14px;text-align:center;margin:0 0 14px}
+.rank{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.rank td,.rank th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+.rank tr:last-child td{border-bottom:none}
+.rank .no{font-weight:700;color:var(--accent);white-space:nowrap;width:3em}
+.rank .sc{font-weight:700;white-space:nowrap}
+.rank .nm{font-weight:700}
+.rank .ar{color:var(--muted);font-size:12px;white-space:nowrap}
+.rank tr.top1 td{background:#fdf3e3}
+details.chain{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:12px 16px;margin:0 0 14px}
+details.chain summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:16px}
+details.chain .cards{margin-top:12px}
+.chainwrap{grid-column:1/-1}
+.maplink{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;border-radius:999px;padding:6px 16px;font-size:13px;font-weight:700}
+.prefs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.prefs a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink);text-decoration:none;font-size:14px}
+section h2{font-size:20px;margin:28px 0 8px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding-top:14px;font-size:12px;color:var(--muted);text-align:center}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<details class="menu" id="menu"><summary>メニュー</summary><nav><a href="/iekei-db/">トップ</a><a href="/iekei-db/#prefs">都道府県から探す</a><a href="/iekei-db/#map">日本地図</a><a href="/iekei-db/unchiku.html">うんちく</a><a href="/iekei-db/keizu.html">家系図</a><a href="/iekei-db/tsukurikata.html">作り方</a><a href="/iekei-db/about.html">このサイトについて</a><a href="/iekei-db/privacy.html">プライバシーポリシー</a><a href="/iekei-db/contact.html">お問い合わせ</a></nav></details><script>document.querySelectorAll("#menu nav a").forEach(function(a){a.addEventListener("click",function(){document.getElementById("menu").removeAttribute("open")})});</script><h1>家系ラーメンの作り方</h1><p>お店の基本工程を順番に紹介します。家庭向けの近づけ方も最後に載せています。</p><section><h2>1. スープを炊く</h2><p>大きな寸胴に大量の豚骨（ゲンコツ）と鶏ガラを入れ、強火で長時間ぐらぐらと炊きます。骨の髄まで溶け出して白濁・乳化するのが家系のスープです。お店では毎日新しい骨を継ぎ足して炊き続けるため、店ごとに味が育っていきます。</p></section>
+<section><h2>2. 鶏油（チーユ）を取る</h2><p>鶏の皮や脂を熱して抽出した油が鶏油です。丼の仕上げに回しかけ、家系特有の香りとコクを出します。注文時の「オオメ」はこの油を増やす指定です。</p></section>
+<section><h2>3. かえし（タレ）を用意する</h2><p>丼の底に入れる、濃口醤油ベースのタレです。そこへスープを注いで割ることで一杯の味が決まります。「コイメ」はこのタレを増やす指定で、塩味と醤油のキレはここで決まります。</p></section>
+<section><h2>4. 麺を茹でる</h2><p>直系店の定番は酒井製麺の中太ストレート麺。一般的なラーメンより短めで、茹で時間は短く、かために仕上げるのが基本です。「カタメ・ヤワメ」はこの茹で加減の指定です。</p></section>
+<section><h2>5. 盛り付ける</h2><p>タレ→スープ→麺の順で丼を作り、鶏油を回しかけます。具は茹でたほうれん草、海苔3枚、チャーシュー、少量のねぎが王道の構成です。</p></section>
+<section><h2>家で近づけるコツ</h2><p>市販の豚骨醤油スープに、鶏皮を弱火で熱して取った鶏油を足すと一気に家系らしくなります。太めのストレート麺、ほうれん草と海苔3枚は外せません。ライスにニンニクと豆板醤をのせ、スープに浸した海苔で巻いて食べると、お店の食べ方に近づきます。</p></section>
+<footer>IEKEI RAMEN • YOKOHAMA</footer></div>
+</body>
+</html>
