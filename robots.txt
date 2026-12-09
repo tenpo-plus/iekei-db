@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tenpo-plus.github.io/iekei-db/sitemap.xml
