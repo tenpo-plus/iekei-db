@@ -39,6 +39,10 @@ details.menu a{color:var(--accent);text-decoration:none;font-size:14px}
 .map button.on{outline:2px solid var(--accent);outline-offset:2px;background:var(--accent);color:var(--accent-ink)}
 .mapcap{color:var(--muted);font-size:13px;text-align:center;margin:-14px 0 20px}
 .card .ratings{color:#8a6d1d;font-weight:700;font-size:13px;margin:0 0 10px}
+details.chain{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:12px 16px;margin:0 0 14px}
+details.chain summary{cursor:pointer;font-weight:700;color:var(--accent);font-size:16px}
+details.chain .cards{margin-top:12px}
+.chainwrap{grid-column:1/-1}
 .maplink{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;border-radius:999px;padding:6px 16px;font-size:13px;font-weight:700}
 .prefs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .prefs a{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;color:var(--ink);text-decoration:none;font-size:14px}
@@ -66,11 +70,18 @@ function fill(sel,vals){vals.forEach(function(v){var o=document.createElement("o
 fill(pref,uniq(1));
 function refreshAreas(){var cur=area.value,p=pref.value;while(area.options.length>1)area.remove(1);var seen=[];DATA.forEach(function(d){if((!p||d[1]===p)&&seen.indexOf(d[2])<0)seen.push(d[2])});fill(area,seen);if(seen.indexOf(cur)>=0)area.value=cur}
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
-function render(){var k=q.value.trim().toLowerCase(),p=pref.value,a=area.value,out=[];
-DATA.forEach(function(d){if(p&&d[1]!==p)return;if(a&&d[2]!==a)return;if(k&&(d[0]+" "+d[2]+" "+d[3]).toLowerCase().indexOf(k)<0)return;
-var rt=RATINGS[d[0]]||{},rp=[];if(rt.tabelog)rp.push('食べログ ★'+rt.tabelog);if(rt.google)rp.push('Google ★'+rt.google);var rhtml=rp.length?'<p class="ratings">'+rp.join('｜')+'</p>':'';
-out.push('<article class="card"><h3>'+esc(d[0])+'</h3><span class="area">'+esc(d[2])+'</span><p>'+esc(d[3])+'</p>'+rhtml+'<a class="maplink" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d[0]+" "+d[1]+" "+d[2])+'" target="_blank" rel="noopener">Googleマップで開く</a></article>')});
-list.innerHTML=out.join("")||'<p>該当する店舗がありません。</p>';count.textContent=out.length+"店舗を表示"}
+var BRANDMAP=[["池袋商店","町田商店"],["岩槻商店","町田商店"],["町田商店","町田商店"],["魂心家","魂心家"],["壱角家","壱角家"],["せい家","せい家"],["松壱家","松壱家"],["壱六家","壱六家"],["銀家","銀家"],["壱八家","壱八家"]];
+function brandOf(n){var ps=["横浜家系ラーメン ","横浜家系ラーメン","横浜ラーメン ","横浜ラーメン","家系ラーメン ","家系ラーメン","ラーメン ","ラーメン"];for(var i=0;i<ps.length;i++){if(n.indexOf(ps[i])===0){n=n.slice(ps[i].length).replace(/^ +/,"");break}}for(var j=0;j<BRANDMAP.length;j++){if(n.indexOf(BRANDMAP[j][0])===0)return BRANDMAP[j][1]}return null}
+function cardHtml(d){var rt=RATINGS[d[0]]||{},rp=[];if(rt.tabelog)rp.push('食べログ ★'+rt.tabelog);if(rt.google)rp.push('Google ★'+rt.google);var rhtml=rp.length?'<p class="ratings">'+rp.join('｜')+'</p>':'';
+return '<article class="card"><h3>'+esc(d[0])+'</h3><span class="area">'+esc(d[2])+'</span><p>'+esc(d[3])+'</p>'+rhtml+'<a class="maplink" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d[0]+" "+d[1]+" "+d[2])+'" target="_blank" rel="noopener">Googleマップで開く</a></article>'}
+function render(){var k=q.value.trim().toLowerCase(),p=pref.value,a=area.value,match=[];
+DATA.forEach(function(d){if(p&&d[1]!==p)return;if(a&&d[2]!==a)return;if(k&&(d[0]+" "+d[2]+" "+d[3]).toLowerCase().indexOf(k)<0)return;match.push(d)});
+var out=[];
+if(p&&!k&&!a){var chains={},order=[];match.forEach(function(d){var b=brandOf(d[0]);if(b){if(!chains[b]){chains[b]=[];order.push(b)}chains[b].push(d)}else out.push(cardHtml(d))});
+order.sort(function(x,y){return chains[y].length-chains[x].length});
+order.forEach(function(b){if(chains[b].length>=3){out.push('<div class="chainwrap"><details class="chain"><summary>'+esc(b)+'（'+chains[b].length+'店）</summary><div class="cards">'+chains[b].map(cardHtml).join("")+'</div></details></div>')}else{chains[b].forEach(function(d){out.push(cardHtml(d))})}})}
+else{match.forEach(function(d){out.push(cardHtml(d))})}
+list.innerHTML=out.join("")||'<p>該当する店舗がありません。</p>';count.textContent=match.length+"店舗を表示"}
 q.addEventListener("input",render);pref.addEventListener("change",function(){refreshAreas();render()});area.addEventListener("change",render);
 refreshAreas();render();
 var jmap=document.getElementById("jmap");
